@@ -1,0 +1,67 @@
+# Save as: .github/workflows/build-android.yml
+# PRIVATE repo only: needs src/recomp/gen (C generated from your own SPEED2.EXE).
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a]
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check generated game C exists
+        run: |
+          if ! ls src/recomp/gen/recomp_*.c >/dev/null 2>&1; then
+            echo "::error::src/recomp/gen is missing. Lift SPEED2.EXE on Windows first (see README Pipeline) and add the output to this PRIVATE repo."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK / NDK / CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" "build-tools;35.0.0" \
+            "ndk;28.2.13676358" "cmake;3.30.5"
+
+      - name: pcrecomp (pinned + project patches)
+        run: |
+          git clone https://github.com/sp00nznet/pcrecomp.git ../pcrecomp
+          git -C ../pcrecomp checkout 35548b8
+          git -C ../pcrecomp -c user.name=ci -c user.email=ci@example.com \
+            am "$GITHUB_WORKSPACE"/patches/pcrecomp/*.patch
+
+      - name: DXVK native (pinned) + shaders
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y glslang-tools spirv-tools
+          git clone --branch native-1.9.2b https://github.com/Joshua-Ashton/dxvk-native.git ../dxvk-native
+          python3 ports/dxvk_android/prepare.py ../dxvk-native build/dxvk-source
+          python3 ports/dxvk_android/shaders.py build/dxvk-source
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug -PnfsAbi=${{ matrix.abi }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NFSU2-${{ matrix.abi }}
+          path: android/app/build/outputs/apk/debug/*.apk
