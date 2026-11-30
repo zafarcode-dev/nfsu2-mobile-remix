@@ -1,21 +1,23 @@
 
 package com.nfsu2.androidevolved;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
 import android.net.Uri;
-import java.util.List;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.ArrayAdapter;
 import android.widget.Toast;
+import android.util.Log;
 
+import java.util.List;
+
+import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 
-public class ModInstallActivity extends Activity {
+public class ModInstallActivity extends ComponentActivity {
 
     private Spinner categorySpinner;
     private Uri zipUri;
@@ -33,11 +35,14 @@ public class ModInstallActivity extends Activity {
             uri -> {
                 if (uri != null) {
                     zipUri = uri;
+
                     getContentResolver().takePersistableUriPermission(
-                        uri, Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
                     );
+
                     Toast.makeText(this, "ZIP selected",
-                            Toast.LENGTH_SHORT).show();
+                        Toast.LENGTH_SHORT).show();
                 }
             }
         );
@@ -47,13 +52,15 @@ public class ModInstallActivity extends Activity {
             uri -> {
                 if (uri != null) {
                     gameFolderUri = uri;
+
                     getContentResolver().takePersistableUriPermission(
                         uri,
                         Intent.FLAG_GRANT_READ_URI_PERMISSION |
                         Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                     );
+
                     Toast.makeText(this, "Game folder selected",
-                            Toast.LENGTH_SHORT).show();
+                        Toast.LENGTH_SHORT).show();
                 }
             }
         );
@@ -112,47 +119,44 @@ public class ModInstallActivity extends Activity {
     private void scanGame() {
 
         if (gameFolderUri == null) {
-            android.widget.Toast.makeText(
-                this,
+            Toast.makeText(this,
                 "Please select the NFSU2 game folder first",
-                android.widget.Toast.LENGTH_SHORT
-            ).show();
+                Toast.LENGTH_SHORT).show();
             return;
         }
-    
+
         try {
             List<GameModScanner.FileReport> files =
                 GameModScanner.scanGameFolder(this, gameFolderUri);
-    
+
             for (GameModScanner.FileReport file : files) {
-                android.util.Log.d(
-                    "NFSU2_MOD",
+                Log.d("NFSU2_MOD",
                     file.name + " | " +
                     file.extension + " | " +
                     file.status + " | " +
                     file.path
                 );
             }
-    
-            android.widget.Toast.makeText(
-                this,
+
+            Toast.makeText(this,
                 "Found " + files.size() + " supported files",
-                android.widget.Toast.LENGTH_SHORT
-            ).show();
-    
+                Toast.LENGTH_SHORT).show();
+
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e("NFSU2_MOD", "Scan failed", e);
+
+            Toast.makeText(this,
+                "Scan failed: " + e.getMessage(),
+                Toast.LENGTH_LONG).show();
         }
     }
 
     private void installMod() {
 
         if (zipUri == null || gameFolderUri == null) {
-            Toast.makeText(
-                this,
+            Toast.makeText(this,
                 "Select ZIP and game folder first",
-                Toast.LENGTH_LONG
-            ).show();
+                Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -164,19 +168,14 @@ public class ModInstallActivity extends Activity {
                 false
             );
 
-            Toast.makeText(
-                this,
+            Toast.makeText(this,
                 count + " files installed",
-                Toast.LENGTH_LONG
-            ).show();
+                Toast.LENGTH_LONG).show();
 
         } catch (Exception error) {
-
-            Toast.makeText(
-                this,
+            Toast.makeText(this,
                 "Installation failed: " + error.getMessage(),
-                Toast.LENGTH_LONG
-            ).show();
+                Toast.LENGTH_LONG).show();
         }
     }
 }

@@ -90,9 +90,9 @@ public class AsiManagerActivity extends Activity {
             result.append("No ASI plugins found.");
         } else {
             for (AsiPlugin plugin : plugins) {
-                result.append(plugin.getName())
+                result.append(plugin.name)
                       .append("\n")
-                      .append(plugin.getStatus())
+                      .append(plugin.status)
                       .append("\n\n");
             }
         }
