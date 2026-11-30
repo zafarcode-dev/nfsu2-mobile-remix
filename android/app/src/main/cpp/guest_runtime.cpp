@@ -564,6 +564,7 @@ uint32_t callGuest(uint32_t va, const uint32_t* args, size_t count, uint32_t cle
     } catch (...) { saved.load(); throw; }
 }
 #include "guest_modules.inc"
+#include "asi_loader.inc"
 void testLiftedCopy() {
     uint32_t source=allocate(128), dest=allocate(128);
     for (unsigned i=0;i<128;++i) static_cast<unsigned char*>(ptr(source,128))[i]=static_cast<unsigned char>(i^0xa5);
@@ -869,6 +870,7 @@ std::string connectGuestRuntime(const char* executable) {
         configureD3D9Bridge(memory->base(),allocate,freeD3DGuest);
 #endif
         loadImage(executable);
+        initializeNativeAsiDiscovery();
         if(guestWidescreen){
             nfs_widescreen_init(hostGameRoot.c_str());
             NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU2","Widescreen: %d HUD offsets from scripts/NFSUnderground2.WidescreenFix.dat",nfs_widescreen_hud_entries());
