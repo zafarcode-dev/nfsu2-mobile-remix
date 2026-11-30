@@ -89,19 +89,19 @@ final class GpuAdvice {
     static String advice(Family family) {
         switch (family) {
             case ADRENO_TURNIP:
-                return "Recomendado para tu Snapdragon: Turnip (Mesa) para Adreno 6xx/7xx si el driver del sistema va lento o con errores gráficos. PanVK no sirve para Adreno.";
+                return "Recommended for Snapdragon: Turnip (Mesa) for Adreno 6xx/7xx if the system driver is slow or has graphics issues. PanVK does not support Adreno.";
             case ADRENO_SYSTEM:
-                return "Recomendado: el driver del sistema. Turnip para esta Adreno es experimental.";
+                return "Recommended: the system driver. Turnip for this Adreno GPU is experimental.";
             case MALI_VALHALL:
-                return "Recomendado para tu GPU Mali: PanVK (Mesa) si el driver del sistema va lento o con errores gráficos. Turnip no sirve para Mali.";
+                return "Recommended for Mali GPUs: PanVK (Mesa) if the system driver is slow or has graphics issues. Turnip does not support Mali.";
             case MALI_OLDER:
-                return "Recomendado: el driver del sistema. PanVK en Mali-G52/G72/G76 o más antiguas es experimental, y Turnip no sirve para Mali.";
+                return "Recommended: the system driver. PanVK on Mali-G52/G72/G76 and older GPUs is experimental, and Turnip does not support Mali.";
             case POWERVR:
-                return "Recomendado: el driver del sistema. No hay un driver alternativo estable para PowerVR; Turnip y PanVK no funcionan en esta GPU.";
+                return "Recommended: the system driver. There is no stable alternative driver for PowerVR; Turnip and PanVK do not support this GPU.";
             case XCLIPSE:
-                return "Recomendado: el driver del sistema. Turnip y PanVK no funcionan en las GPU Xclipse de Samsung.";
+                return "Recommended: the system driver. Turnip and PanVK do not support Samsung Xclipse GPUs.";
             default:
-                return "Recomendado: el driver del sistema.";
+                return "Recommended: the system driver.";
         }
     }
 

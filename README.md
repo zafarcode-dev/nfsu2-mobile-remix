@@ -75,6 +75,8 @@ Issue-driven changes and remaining limits: [16 October review](docs/ISSUE_REVIEW
   - Configurable frame rate limiters (Uncapped, 30 FPS, 60 FPS, 120 FPS) to balance thermals and battery endurance.
 - **🔊 Low-Latency Audio**: Native PCM streaming using Android's AAudio backend with automatic buffer underrun protection.
 - **🌐 Multilingual Support**: Detects and loads your game's language files (Spanish, English, French, German, Italian, etc.) directly from phone storage.
+- **🇬🇧 English App Interface**: Launcher, settings, touch-control editor, diagnostics, and plugin-manager UI use English. The in-game language remains selectable from the available game language files.
+- **🧩 ASI Plugin Manager (inspection only)**: Imports and inspects 32-bit Windows PE32 `.asi` files, lists them, and stores enabled/disabled preferences. This build does not execute or inject Windows ASI plugins; see [ASI plugin support](docs/ASI_PLUGIN_SUPPORT.md).
 
 ---
 
