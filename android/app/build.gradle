@@ -17,3 +17,6 @@ android {
     // adrenotools opens its namespace hook libraries by path from nativeLibraryDir.
     packaging { jniLibs { useLegacyPackaging true } }
 }
+dependencies {
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+}

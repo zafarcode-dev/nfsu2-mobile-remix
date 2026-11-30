@@ -165,11 +165,19 @@ public final class LauncherActivity extends Activity {
         accessParams.topMargin = dp(10);
         left.addView(access, accessParams);
 
-        Button channel = actionButton("Official developer channel", false);
-        channel.setOnClickListener(view -> openChannel());
-        LinearLayout.LayoutParams channelParams = new LinearLayout.LayoutParams(-1, dp(46));
-        channelParams.topMargin = dp(10);
-        left.addView(channel, channelParams);
+        Button modInstaller = new Button(this);
+        modInstaller.setText("Mod Installer");
+        
+        modInstaller.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                LauncherActivity.this,
+                ModInstallActivity.class
+            );
+        
+            startActivity(intent);
+        });
+        
+        left.addView(modInstaller);
 
         // Right: options.
         LinearLayout right = card();

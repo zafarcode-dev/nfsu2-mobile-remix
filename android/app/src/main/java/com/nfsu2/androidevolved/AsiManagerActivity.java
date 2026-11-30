@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
+import android.widget.Toast;
 
 import java.io.File;
 import java.util.List;
@@ -70,8 +71,37 @@ public class AsiManagerActivity extends Activity {
         root.addView(back);
 
         setContentView(root);
+        scanGameAsiPlugins();
 
         refreshPlugins();
+    }
+
+    private void scanGameAsiPlugins() {
+
+        File gameDirectory =
+            new File("/storage/emulated/0/nfsu2");
+    
+        List<AsiPlugin> plugins =
+            AsiScanner.scanGameFolder(gameDirectory);
+    
+        StringBuilder result = new StringBuilder();
+    
+        if (plugins.isEmpty()) {
+            result.append("No ASI plugins found.");
+        } else {
+            for (AsiPlugin plugin : plugins) {
+                result.append(plugin.getName())
+                      .append("\n")
+                      .append(plugin.getStatus())
+                      .append("\n\n");
+            }
+        }
+    
+        Toast.makeText(
+            this,
+            result.toString(),
+            Toast.LENGTH_LONG
+        ).show();
     }
 
     private void openInstaller() {
