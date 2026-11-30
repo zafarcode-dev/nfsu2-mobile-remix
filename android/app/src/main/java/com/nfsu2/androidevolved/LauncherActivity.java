@@ -228,7 +228,7 @@ public final class LauncherActivity extends Activity {
             optionsList.addView(optionRow("Vulkan driver", driver == null ? "System default" : driver.name, this::chooseDriver));
         optionsList.addView(optionRow("Test driver", "GPU and Vulkan features", () -> probeDriver(false)));
         optionsList.addView(optionRow("Language", languageLabel(), this::chooseLanguage));
-        optionsList.addView(optionRow("ASI Plugin Manager", "Import and inspect PC plugins", () -> startActivity(new Intent(this, AsiPluginManagerActivity.class))));
+        optionsList.addView(optionRow("ASI Plugin Manager", "Import and inspect PC plugins", () -> startActivity(new Intent(this, AsiManagerActivity.class))));
         optionsList.addView(optionRow("Reset graphics cache", "Rebuild shaders", () -> GraphicsCache.prompt(this)));
         for (GameOptions.Option option : GameOptions.ALL)
             optionsList.addView(optionRow(option.title, option.label(GameOptions.get(this, option.key)), () -> chooseOption(option)));
