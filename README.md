@@ -255,5 +255,5 @@ Contributions are welcome through pull requests.
 
 - Need for Speed, Underground, EA, and all associated game materials, logos, and trademarks are the property of **Electronic Arts Inc.**
 - This project is a reverse engineering and static recompilation research initiative created for educational and archival purposes.
-- All code authored in this repository (lifter tooling, Android bridge, WSI wrappers, launcher and scripts) is released under the **MIT License**.
+- The pre-existing code authored in this repository is released under the **MIT License**. The optional Android ASI execution backend incorporates Unicorn Engine 2.1.4, which is GPL-2.0; distributing an APK that includes it must also comply with the applicable GPLv2 source and notice requirements. See [ASI plugin support](docs/ASI_PLUGIN_SUPPORT.md).
 - **No proprietary game binaries, copyrighted music, videos, or 3D models are distributed in this repository.**

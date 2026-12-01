@@ -1,0 +1,20 @@
+NFSU2 Remix - ASI manager repair notes
+
+Applied:
+1. ASI imports now go to Internal storage/nfsu2/scripts, matching kGameRoot in game_data.h and the native scan path.
+2. Import uses a temporary file, size cap, PE32 x86 DLL validation, then moves the file into scripts.
+3. ASI scanner now scans the same game/scripts folder (including subfolders).
+4. ASI Manager requests Android shared-storage access, uses English UI labels, and provides accurate status text.
+5. Removed the hard dependency on missing libnfsu2_asi from AsiInspector; it now delegates to the existing Java PE inspector.
+6. Native ASI discovery log explicitly says discovery-only; added cctype include for std::tolower.
+7. Updated docs/ASI_PLUGIN_SUPPORT.md to document the implemented behavior and execution limitation.
+
+Not implemented:
+- Windows PE32 x86 ASI execution is NOT implemented.
+- The checkbox only stores a preference. It does not load/inject a DLL.
+- This runtime is ARM64 native code while ASI plugins are x86 Windows DLLs. Real execution requires an x86 emulator/translator, PE loader, Windows API compatibility layer, and NFSU2-specific hooks.
+
+Validation:
+- ZIP structure was extracted and modified.
+- Android Gradle build was not run in this environment (Android SDK/NDK configuration is not available here).
+- No claim that APK build or in-game plugin execution has been tested.

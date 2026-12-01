@@ -1,4 +1,5 @@
 #pragma once
+#include "asi_x86_runtime.h"
 
 #include <cstdint>
 #include <fstream>
@@ -6,6 +7,7 @@
 #include <string>
 #include <filesystem>
 #include <algorithm>
+#include <cctype>
 #include <system_error>
 
 namespace {
@@ -203,11 +205,18 @@ void scanAsiPluginDirectory(
                     NFS_RUNTIME_LOG(
                         ANDROID_LOG_INFO,
                         "NFSU2_ASI",
-                        "Plugin found: %s | PE32 x86 | "
-                        "ImageBase=%08x ImageSize=%08x",
+                        "Plugin accepted: %s | PE32 x86 | ImageBase=%08x ImageSize=%08x",
                         entry.path().filename().string().c_str(),
                         info.imageBase,
                         info.imageSize
+                    );
+                    const bool started = executeAsiPlugin(entry.path());
+                    NFS_RUNTIME_LOG(
+                        started ? ANDROID_LOG_INFO : ANDROID_LOG_WARN,
+                        "NFSU2_ASI",
+                        "Plugin initialization %s: %s",
+                        started ? "succeeded" : "failed or requires unsupported Windows APIs",
+                        entry.path().filename().string().c_str()
                     );
                 } else {
                     ++invalid;
@@ -261,7 +270,7 @@ static void initializeNativeAsiDiscovery() {
     NFS_RUNTIME_LOG(
         ANDROID_LOG_INFO,
         "NFSU2_ASI",
-        "Initializing native ASI discovery: %s",
+        "Initializing x86 ASI execution backend: %s",
         hostGameRoot.c_str()
     );
 

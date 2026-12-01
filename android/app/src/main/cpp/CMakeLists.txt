@@ -1,8 +1,21 @@
 cmake_minimum_required(VERSION 3.22)
 project(NFSU2AndroidBootstrap C CXX)
+
 if(NOT ANDROID OR NOT (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "armeabi-v7a"))
     message(FATAL_ERROR "This target requires Android arm64-v8a or armeabi-v7a")
 endif()
+
+# Universal ASI x86 execution backend. Unicorn is GPL-2.0; the project is
+# distributed as open source with corresponding license notices.
+include(FetchContent)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build Unicorn as a static library" FORCE)
+set(UNICORN_ARCH "x86" CACHE STRING "Only the x86 guest core is needed" FORCE)
+set(UNICORN_BUILD_TESTS OFF CACHE BOOL "Do not build Unicorn test programs" FORCE)
+set(UNICORN_INSTALL OFF CACHE BOOL "Do not install Unicorn from this sub-build" FORCE)
+set(UNICORN_LEGACY_STATIC_ARCHIVE OFF CACHE BOOL "Use the normal Unicorn target" FORCE)
+FetchContent_Declare(unicorn
+    URL https://github.com/unicorn-engine/unicorn/archive/refs/tags/2.1.4.tar.gz)
+FetchContent_MakeAvailable(unicorn)
 # libadrenotools (custom Vulkan drivers) exists for arm64 only.
 if(ANDROID_ABI STREQUAL "arm64-v8a")
     set(NFS_CUSTOM_DRIVERS ON)
@@ -90,7 +103,7 @@ endif()
 add_library(nfsu2_diagnostics SHARED gpu_probe.cpp vulkan_driver.cpp)
 target_link_libraries(nfsu2_diagnostics PRIVATE android log dl)
 target_compile_options(nfsu2_diagnostics PRIVATE -O2 -Wall -Wextra -Werror -Wno-missing-field-initializers)
-add_library(nfsu2_android SHARED main.cpp guest_runtime.cpp d3d9_bridge.cpp vulkan_driver.cpp "${NFS_ROOT}/src/runtime/overrides.c" "${NFS_ROOT}/src/runtime/widescreen.c" $<TARGET_OBJECTS:nfs_guest>)
+add_library(nfsu2_android SHARED main.cpp guest_runtime.cpp asi_x86_runtime.cpp d3d9_bridge.cpp vulkan_driver.cpp "${NFS_ROOT}/src/runtime/overrides.c" "${NFS_ROOT}/src/runtime/widescreen.c" $<TARGET_OBJECTS:nfs_guest>)
 target_include_directories(nfsu2_android SYSTEM PRIVATE "${DXVK_SOURCE}/include/native"
   "${DXVK_SOURCE}/include/native/windows" "${DXVK_SOURCE}/include/native/directx")
 target_include_directories(nfsu2_android PRIVATE "${PCRECOMP}/runtime/recomp32" "${PCRECOMP}/runtime/win32hle" "${NFS_ROOT}/src/runtime")
@@ -110,7 +123,7 @@ target_compile_features(nfsu2_android PRIVATE cxx_std_17)
 target_compile_definitions(nfsu2_android PRIVATE VK_USE_PLATFORM_ANDROID_KHR)
 target_compile_options(nfsu2_android PRIVATE -O2 -fno-strict-aliasing -ffp-contract=off -Wall -Wextra -Werror -Wno-missing-field-initializers)
 target_link_options(nfsu2_android PRIVATE "-uANativeActivity_onCreate")
-target_link_libraries(nfsu2_android PRIVATE native_app_glue android log vulkan dxvk_android aaudio dl)
+target_link_libraries(nfsu2_android PRIVATE native_app_glue android log vulkan dxvk_android aaudio dl unicorn)
 if(NFS_GUEST_LTO)
     target_link_options(nfsu2_android PRIVATE -flto=thin "-Wl,--thinlto-jobs=4"
         "-Wl,--thinlto-cache-dir=${CMAKE_BINARY_DIR}/thinlto-cache")

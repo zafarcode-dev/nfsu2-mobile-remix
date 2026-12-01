@@ -91,7 +91,7 @@ public final class AsiPluginInspector {
                 }
             }
             String summary = "Valid Windows PE32 DLL (x86).\nFile size: " + length + " bytes\nSections: " + sectionCount
-                    + "\nArchitecture matches the original 32-bit NFSU2 game.\n\nInspection only: this app does not execute or inject this plugin.";
+                    + "\nArchitecture matches the original 32-bit NFSU2 game.\n\nExperimental x86 execution backend: initialization is attempted at game startup, but Windows API compatibility is limited.";
             return new Report(true, summary, imports);
         }
     }

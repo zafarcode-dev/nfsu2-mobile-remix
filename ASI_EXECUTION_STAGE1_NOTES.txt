@@ -1,0 +1,22 @@
+NFSU2 Remix - Universal ASI execution stage 1
+
+Implemented in source:
+- Added Unicorn Engine 2.1.4 as a pinned CMake FetchContent dependency, configured for the x86 guest core on Android.
+- Added a PE32 x86 DLL mapper for headers, sections, HIGHLOW relocations, imports, and IAT thunks.
+- Added a 32-bit guest stack and a DllMain(DLL_PROCESS_ATTACH) entrypoint call.
+- Added initial Windows API thunks for GetTickCount, GetCurrentProcessId, GetCurrentThreadId, IsDebuggerPresent, GetLastError, SetLastError, Sleep, and OutputDebugStringA.
+- Connected valid .asi files found in game/scripts to the execution attempt and logs.
+- Added compatibility and GPL-2.0 notices to docs/ASI_PLUGIN_SUPPORT.md and README.md.
+
+Not yet implemented:
+- This is not yet a complete Universal ASI Loader. Imports outside the small initial API set stop plugin execution.
+- DirectInput/Direct3D, Win32 file/registry, memory/thread/synchronization APIs and NFSU2-specific hooks are not bridged.
+- LoadLibrary/GetProcAddress, shared modules between plugins, attach/detach thread callbacks and unload are not implemented.
+- Android manager enable/disable preference is not connected to native loading yet.
+- Unlimiter and general ASI compatibility are NOT confirmed.
+
+Validation:
+- Project source ZIP was extracted and edited.
+- Android build was not run: this environment has no Android SDK/NDK toolchain and no outbound GitHub connectivity.
+- CMake FetchContent will need network access to fetch Unicorn 2.1.4 on the user's build machine, unless cached.
+- No APK or in-game success is claimed.
