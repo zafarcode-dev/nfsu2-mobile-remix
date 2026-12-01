@@ -198,6 +198,10 @@ scripts/run.sh [--fullscreen]
 
 ---
 
+## GitHub Actions build
+
+See [GitHub Actions Android build](docs/GITHUB_ACTIONS_BUILD.md) for the two-stage Lift + Android CMake/NDK APK workflow.
+
 ## Android Port
 
 The `android/` directory contains the complete Gradle project for the Android APK:
